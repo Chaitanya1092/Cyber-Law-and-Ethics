@@ -5,90 +5,138 @@
     <title>Cyber Law & Ethics Assignment</title>
 
     <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #2563eb;
+            --background: #f1f5f9;
+            --card: #ffffff;
+            --text: #334155;
+        }
+
         body {
             margin: 0;
             font-family: "Segoe UI", Arial, sans-serif;
-            background-color: #f5f7fa;
-            color: #333;
-            line-height: 1.7;
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.8;
         }
 
+        /* ===== HEADER DESIGN ===== */
         header {
-            background-color: #1f2937;
+            background: linear-gradient(120deg, #0f172a, #1e3a8a, #2563eb);
             color: #ffffff;
-            padding: 30px 20px;
+            padding: 60px 20px;
             text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: white;
+            transform: skewY(-3deg);
         }
 
         header h1 {
-            margin-bottom: 5px;
-            font-size: 28px;
+            font-size: 36px;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
         }
 
         header p {
-            font-size: 16px;
+            font-size: 18px;
+            margin: 4px 0;
+            opacity: 0.95;
+        }
+
+        .header-info {
+            margin-top: 18px;
+            font-size: 15px;
             opacity: 0.9;
         }
 
+        /* ===== CONTENT ===== */
         .container {
-            max-width: 900px;
+            max-width: 960px;
             margin: auto;
-            padding: 30px 20px;
+            padding: 40px 20px;
         }
 
         section {
-            background-color: #ffffff;
-            padding: 25px;
-            margin-bottom: 25px;
-            border-radius: 6px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            background-color: var(--card);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            border-left: 5px solid var(--secondary);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
         }
 
         section h2 {
-            color: #1f2937;
-            border-bottom: 2px solid #e5e7eb;
-            padding-bottom: 8px;
-            margin-bottom: 15px;
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+
+        section h2 span {
+            color: var(--secondary);
+            margin-right: 6px;
         }
 
         ul {
             margin-left: 20px;
         }
 
-        .profile {
+        ul li {
+            margin-bottom: 8px;
+        }
+
+        .profile-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(2, 1fr);
             gap: 15px;
-        }
-
-        .profile p {
-            margin: 5px 0;
-        }
-
-        .linkedin-link {
             margin-top: 15px;
         }
 
-        .linkedin-link a {
-            color: #0a66c2;
-            text-decoration: none;
-            font-weight: 600;
+        .profile-grid div {
+            background-color: #f8fafc;
+            padding: 12px 15px;
+            border-radius: 6px;
         }
 
-        .linkedin-link a:hover {
+        .linkedin-box {
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #0a66c2, #004182);
+            color: white;
+        }
+
+        .linkedin-box a {
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .linkedin-box a:hover {
             text-decoration: underline;
         }
 
         footer {
-            background-color: #1f2937;
+            background-color: var(--primary);
             color: #ffffff;
             text-align: center;
-            padding: 15px;
+            padding: 18px;
             font-size: 14px;
         }
 
-        @media (max-width: 700px) {
-            .profile {
+        @media (max-width: 720px) {
+            .profile-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -100,73 +148,78 @@
 <header>
     <h1>Cyber Law & Ethics</h1>
     <p>Academic Assignment Webpage</p>
+    <div class="header-info">
+        <p><strong>Submitted To:</strong> Asst. Prof. Piyoosh Awthare</p>
+        <p><strong>Submitted By:</strong> Chaitanya Meshram</p>
+    </div>
 </header>
 
 <div class="container">
 
     <section>
-        <h2>Introduction</h2>
+        <h2><span>01.</span> Introduction</h2>
         <p>
-            Cyber Law and Ethics are essential components of the digital ecosystem.
-            The rapid growth of internet-based services has resulted in increased
-            cyber crimes such as hacking, identity theft, and data misuse.
-            Cyber law provides a legal framework to regulate such activities,
-            while cyber ethics promote responsible and ethical use of technology.
+            Cyber Law and Ethics form the foundation of the digital ecosystem.
+            With the rapid growth of internet-based services, cyber crimes such
+            as hacking, identity theft, and online fraud have increased.
+            Cyber law establishes legal control, while cyber ethics promote
+            responsible use of technology.
         </p>
     </section>
 
     <section>
-        <h2>Cyber Law</h2>
+        <h2><span>02.</span> Cyber Law</h2>
         <p>
-            Cyber law refers to the set of legal principles that govern activities
-            related to computers, networks, and cyberspace. In India, the Information
-            Technology Act, 2000 serves as the primary legislation addressing cyber crimes
-            and electronic transactions.
+            Cyber law refers to the legal framework governing the use of computers,
+            networks, and digital communication. In India, the Information Technology
+            Act, 2000 provides legal recognition to electronic records and addresses
+            cyber crimes.
         </p>
         <ul>
-            <li>Legal recognition of electronic records and signatures</li>
+            <li>Legal recognition of electronic records</li>
             <li>Prevention and punishment of cyber crimes</li>
-            <li>Protection of digital data and privacy</li>
-            <li>Cyber security regulations and compliance</li>
+            <li>Data protection and privacy</li>
+            <li>Cyber security regulations</li>
         </ul>
     </section>
 
     <section>
-        <h2>Cyber Ethics</h2>
+        <h2><span>03.</span> Cyber Ethics</h2>
         <p>
-            Cyber ethics are moral guidelines that govern responsible behavior in
-            the digital environment. Ethical conduct in cyberspace ensures trust,
-            security, and respect among users and organizations.
+            Cyber ethics define moral responsibilities in the digital environment.
+            Ethical behavior ensures trust, security, and fairness in cyberspace.
         </p>
         <ul>
-            <li>Respect for user privacy and confidentiality</li>
-            <li>Avoidance of cyber harassment and misuse</li>
-            <li>Use of authorized and licensed software</li>
-            <li>Responsible participation in online platforms</li>
+            <li>Respecting privacy and confidentiality</li>
+            <li>Avoiding misuse of digital platforms</li>
+            <li>Using licensed and authorized software</li>
+            <li>Responsible online communication</li>
         </ul>
     </section>
 
     <section>
-        <h2>Conclusion</h2>
+        <h2><span>04.</span> Conclusion</h2>
         <p>
-            Cyber law and ethics together form the foundation of a secure digital society.
-            Awareness of cyber laws, combined with ethical online behavior, can significantly
-            reduce cyber crimes and promote responsible digital citizenship.
+            Cyber law and ethics together help maintain a secure and disciplined
+            digital society. Awareness of cyber regulations and ethical practices
+            is essential for reducing cyber crimes and promoting responsible
+            digital citizenship.
         </p>
     </section>
 
     <section>
-        <h2>Student Profile</h2>
-        <div class="profile">
-            <p><strong>Name:</strong> Chaitanya Meshram</p>
-            <p><strong>Subject:</strong> Cyber Law & Ethics</p>
-            <p><strong>Assignment Type:</strong> Webpage Design</p>
-            <p><strong>Platform:</strong> GitHub Pages</p>
+        <h2><span>05.</span> Student Profile</h2>
+
+        <div class="profile-grid">
+            <div><strong>Name:</strong> Chaitanya Meshram</div>
+            <div><strong>Subject:</strong> Cyber Law & Ethics</div>
+            <div><strong>Assignment:</strong> Webpage Design</div>
+            <div><strong>Platform:</strong> GitHub Pages</div>
         </div>
 
-        <div class="linkedin-link">
+        <div class="linkedin-box">
+            <p><strong>LinkedIn Profile</strong></p>
             <p>
-                LinkedIn Profile:
                 <a href="https://www.linkedin.com/in/chaitanya-meshram-5a444131a" target="_blank">
                     https://www.linkedin.com/in/chaitanya-meshram-5a444131a
                 </a>
@@ -177,7 +230,7 @@
 </div>
 
 <footer>
-    © 2026 | Cyber Law & Ethics Assignment
+    © 2026 | Cyber Law & Ethics Assignment | Chaitanya Meshram
 </footer>
 
 </body>
